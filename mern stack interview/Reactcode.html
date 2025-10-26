@@ -1,0 +1,290 @@
+
+<!-- 1. what is react js? -->
+ Ans:React is js libeary which is mainly used to build rich user 
+ interfaces with component based architucture.
+
+ 
+
+ 2.Main Features of React?
+ Ans:Component based 
+     jsx 
+     virtual dom 
+     unidirectional data flow
+     Reausable components
+     Easy to learn
+     fast rendering
+     strong community
+
+3.Explain the difference between functional and class components.
+Ans:functional components:simple and clean functions that use hooks to manage state and furetures.
+class components:older style components that use the use this keyword that lifecycle methods to mange state and behaviour. 
+
+
+ 4.What is JSX? 
+ Ans:jsx is nothing but HTML like structure .
+ which is mandatiory should have one single parent.
+
+ return(
+    <div>
+        <h1></h1>
+    </div>
+ )
+
+
+ 5.What are props in React?
+ Ans:props are the data carries we can send the data from one component to another component.
+
+
+ 6.Explain the concept of state in React.
+ Ans:state in react is like a special storage inside a component where you keep informaton that can change.
+ when the state changes react will  automatically updatae the UI,to show the new data.
+
+
+ 7.What is the virtual DOM and how does it work?
+ Ans: when something changes react will update the virtual dom first,not the real page.
+ Then react compares the new virtual dom with old one.
+
+
+ 8.What are React hooks? Name a few commonly used hooks.
+ Ans:React hooks are special functions that use react furture to functional components
+ which out using class.
+
+ react hooks are special functions that use react furture to functional components
+ without using class.
+
+ useState
+ useEffect
+ useRef
+ useReducer
+ usecontext
+
+
+ 14.How do you pass data between components in React?
+ Ans:you can pass data from three common ways to Use
+
+ 1.parent to child > use props
+ 2.child to parent > pass a function as a prop and call it from the child.
+ 3.between un related components > use context or state mangement tool like redux.
+
+
+ 1.parent to child > use Props
+ 2.child to parent >pass a function as a prop call it from the child.
+ 3.between unrelated components >use context are state mangement tool like redux.
+
+
+
+13.What is the difference between controlled and uncontrolled components?
+Ans: controlled components: The from data is handled by React state.
+     uncontrolled components: the form data is handle dom itself not react state.
+
+
+     controlled components:The form data is handle by react state.
+     uncontrolled components:The form data is handled by dom itself, not react state.
+
+
+
+
+12.Explain the concept of conditional rendering in React.?
+Ans:condetional rendering in react means showing something only if a certain condition is true 
+just like if elese in normal programming.
+
+
+condetional rendering in react means showing something only lf a certain condition is true
+if just like "if-else " in normal progeamming.
+
+
+return(
+    <div>
+        {is LoggedIn? <h1>Welcome user</h1>: <h1>please login</h1>}
+    </div>
+)
+
+11.What is the purpose of React.Fragment?
+Ans:React.Fragment put many elements together without adding any extra tag in the Html.
+
+
+react(
+ <React.Fragement>
+    <h1>Hello</h1>
+    <p>Welcome to react!</p>
+ </React.Fragement>
+)
+
+
+ 10.What is the significance of keys in React lists?
+ Ans:React know which items have changed been added or been removed when the list updates
+ So the react changes only the items that need to change instead of  building the whole list.
+
+
+
+ 
+
+// 1.COUNTER APP
+
+// import React, { useState } from 'react'
+
+// const App = () => {
+//   const[count,setcount]=useState (0)
+//   const handleIncre=()=>{
+//   setcount(count+10)
+//   }
+//   const handleDecre=()=>{
+//   setcount(count-10)
+//   }
+//   const handleReset=()=>{
+//   setcount(0)
+//   }
+
+//   return (
+//     <div>
+//       <h1>COUNTER APP WITH USESTATE HOOKS</h1>
+//       <h2>{count}</h2>
+//       <button onClick={handleIncre}>+</button>
+//       <button onClick={handleDecre}>-</button>
+//       <button onClick={handleReset}>Reset</button>
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+
+
+
+
+// 2.“Counter App with useState and useEffect”
+
+
+// import React, { useState,useEffect } from 'react'
+
+// const App = () => {
+// const [count,setCount]=useState (0)
+
+// const handleCount=()=>{
+// setCount(count + 10)
+// } 
+
+// useEffect(()=>{
+// alert("hello this is count phase")
+// })
+
+// useEffect(()=>{
+//   alert("hello this is count phase2,count is ,count")
+// })
+
+// useEffect(()=>{
+//   fetch("https://fakestoreapi.com/products")
+//   .then((res)=>json.res)
+//   .then((res)=>console.log(res))
+// })
+
+//   return (
+//     <div>
+//       <h1>counter app with usestate increment</h1>
+//       <h2>{count}</h2>
+//       <button onClick={handleCount}>Increment</button>
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+
+
+
+
+// 3.“Product List App with API Fetch in React”
+
+
+// import React, { useState,useEffect } from 'react'
+
+// const App = () => {
+// const [products, setproducts]= useState([])
+
+// useEffect(()=>{
+//   fetch("https://fakestoreapi.com/products")
+//   .then((res)=>res.json())
+//   .then((data)=>setproducts(data))
+//   .catch((err)=>console.error("Error fetching data:",err))
+
+// },[])
+
+//   return (
+//     <div>
+//       <div className="container">
+//         <h1>product list</h1>
+//         <div className="product-grid">
+//           {products.map((product)=>(
+//           <div className="product card" key={product.id}>
+//             <img src={product.image}alt={product.title}/>
+//             <h3>{product.title}</h3>
+//             <p>{product.price}</p>
+//           </div>
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+
+// Form in React 
+
+
+// import React, { useState } from 'react'
+
+// const App = () => {
+//   const [formData,setFormData]=useState({
+//     name:'',
+//     email:''
+//   })
+
+//   const handleChange=(e)=>{
+//     const {name,value}=e.target
+//     setFormData((prev)=>({
+//       ...prev,
+//       [name]:value
+//     }))
+//   }
+  
+//   const handleSubmit=(e)=>{
+//     e.preventDefault();
+//     alert(`Name:${formData.name}\nEmail:${formData.email}`)
+//   }
+
+//   return (
+//     <form onSubmit={handleSubmit} >
+//       <h1>Simple From</h1>
+//     <div>
+//       <label>Name:</label><br/>
+//       <input 
+//       type="text"
+//       name="name"
+//       value={formData.name}
+//       onchange={handleChange}
+//         />
+//     </div>
+
+//     <br/>
+//     <div>
+//     <label>email:</label><br/>
+//     <input 
+//     type="email"
+//     name="email"
+//     value={FormData.email}
+//     onchange={handleChange}
+//     />
+//     </div>
+//     <br/>
+
+//     <button type="submit">submit</button>
+//     </form>
+//   )
+// }
+
+// export default App

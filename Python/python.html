@@ -1,0 +1,258 @@
+🐍 PYTHON INTERVIEW QUESTIONS (Simple Explanation)
+1. What is Python?
+
+Python is a high-level, interpreted, object-oriented programming language used for web development, data science, AI, and automation.
+
+2. What are Python’s main features?
+
+Easy to learn and read
+
+Interpreted (no need to compile)
+
+Dynamically typed
+
+Supports OOP (Object-Oriented Programming)
+
+Has large libraries
+
+3. What are data types in Python?
+
+Common types:
+
+int → 10
+
+float → 10.5
+
+str → "hello"
+
+bool → True / False
+
+list → [1,2,3]
+
+tuple → (1,2,3)
+
+dict → {"name":"Sulochana"}
+
+set → {1,2,3}
+
+4. What is the difference between list and tuple?
+Feature	List	Tuple
+Mutable (changeable)	✅ Yes	❌ No
+Syntax	[ ]	( )
+Example	a = [1,2,3]	b = (1,2,3)
+5. What is a dictionary?
+
+A key-value pair collection.
+Example:
+
+student = {"name":"Sulochana", "age":21}
+print(student["name"])  # Output: Sulochana
+
+6. What are functions in Python?
+
+Reusable blocks of code.
+
+def greet():
+    print("Hello!")
+
+greet()
+
+7. What is the difference between == and is?
+
+== checks value equality
+
+is checks memory address equality
+
+Example:
+
+a = [1,2]
+b = [1,2]
+print(a == b)  # True
+print(a is b)  # False
+
+8. What is a loop in Python?
+
+Used to repeat actions.
+Example:
+
+for i in range(3):
+    print(i)
+
+9. What is a module and a package?
+
+Module: a single Python file (.py)
+
+Package: a collection of modules in a folder with _init_.py file
+
+10. What is OOP in Python?
+
+OOP means Object-Oriented Programming.
+Uses classes and objects.
+Example:
+
+class Car:
+    def _init_(self, name):
+        self.name = name
+
+c = Car("Tesla")
+print(c.name)
+
+11. What is inheritance?
+
+It allows one class to use properties of another.
+
+class Animal:
+    def speak(self):
+        print("Sound")
+
+class Dog(Animal):
+    pass
+
+d = Dog()
+d.speak()
+
+12. What is exception handling?
+
+Used to handle runtime errors.
+
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Can't divide by zero")
+
+13. What is a lambda function?
+
+A small anonymous function.
+
+x = lambda a, b: a + b
+print(x(5, 3))  # 8
+
+14. What is difference between append() and extend()?
+Function	Description	Example
+append()	Adds one item	[1,2].append(3) → [1,2,3]
+extend()	Adds multiple	[1,2].extend([3,4]) → [1,2,3,4]
+15. What is list comprehension?
+
+Short way to create lists.
+
+squares = [x*x for x in range(5)]
+print(squares)  # [0,1,4,9,16]
+
+💾 SQL INTERVIEW QUESTIONS (Simple Explanation)
+1. What is SQL?
+
+SQL stands for Structured Query Language, used to store, manage, and retrieve data from databases.
+
+2. What are SQL commands?
+
+Types:
+
+DDL (Data Definition Language) → CREATE, DROP, ALTER
+
+DML (Data Manipulation Language) → INSERT, UPDATE, DELETE
+
+DQL (Data Query Language) → SELECT
+
+DCL (Data Control Language) → GRANT, REVOKE
+
+3. What is a primary key?
+
+A unique identifier for each row in a table.
+Example:
+
+CREATE TABLE Students (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+4. What is a foreign key?
+
+Links two tables together.
+Example:
+
+CREATE TABLE Orders (
+  order_id INT,
+  student_id INT,
+  FOREIGN KEY (student_id) REFERENCES Students(id)
+);
+
+5. Difference between DELETE, TRUNCATE, DROP
+Command	Description
+DELETE	Removes selected rows
+TRUNCATE	Removes all rows (can’t undo)
+DROP	Removes entire table
+6. What is a JOIN in SQL?
+
+Combines rows from two tables.
+Example:
+
+SELECT Students.name, Orders.order_id
+FROM Students
+INNER JOIN Orders
+ON Students.id = Orders.student_id;
+
+7. Types of JOINS
+
+INNER JOIN → matching rows
+
+LEFT JOIN → all from left + matched from right
+
+RIGHT JOIN → all from right + matched from left
+
+FULL JOIN → all records from both
+
+8. What is GROUP BY used for?
+
+Used to group rows with same values.
+Example:
+
+SELECT department, COUNT(*) FROM Employees GROUP BY department;
+
+9. What is HAVING clause?
+
+Used with GROUP BY to filter groups.
+
+SELECT department, COUNT(*)
+FROM Employees
+GROUP BY department
+HAVING COUNT(*) > 5;
+
+10. What are aggregate functions?
+
+Perform calculations on data:
+
+COUNT()
+
+SUM()
+
+AVG()
+
+MAX()
+
+MIN()
+
+11. What is normalization?
+
+Organizing data to reduce redundancy.
+Example:
+Splitting one big table into smaller related tables.
+
+12. What is indexing?
+
+Increases query speed using a data structure.
+
+CREATE INDEX idx_name ON Students(name);
+
+13. What is the difference between WHERE and HAVING?
+Clause	Works On	Used With
+WHERE	individual rows	SELECT
+HAVING	grouped data	GROUP BY
+14. What is the difference between CHAR and VARCHAR?
+Type	Fixed/Variable	Example
+CHAR	Fixed length	CHAR(10)
+VARCHAR	Variable length	VARCHAR(10)
+15. What is the use of DISTINCT keyword?
+
+Removes duplicate records.
+
+SELECT DISTINCT city FROM Students;

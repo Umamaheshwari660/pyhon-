@@ -1,0 +1,147 @@
+Top 10 MongoDB Interview Questions & Answers
+1. What is MongoDB?
+
+Answer:
+MongoDB is a NoSQL, document-oriented database that stores data in JSON-like BSON (Binary JSON) format instead of tables and rows.
+It’s designed for high performance, scalability, and flexibility.
+
+🧩 Example:
+
+{
+  "name": "John",
+  "age": 25,
+  "skills": ["Node.js", "React"]
+}
+
+2. What is the difference between SQL and NoSQL databases?
+
+Answer:
+
+Feature	SQL	NoSQL (MongoDB)
+Data Format	Tables (rows/columns)	Documents (JSON-like)
+Schema	Fixed schema	Dynamic schema
+Scalability	Vertical	Horizontal
+Query Language	SQL	MongoDB Query Language (MQL)
+Best for	Complex joins, structured data	Flexible/unstructured data
+3. What is a Collection and Document in MongoDB?
+
+Answer:
+
+Collection: Similar to a table in SQL, it stores multiple documents.
+
+Document: A single record in JSON/BSON format stored inside a collection.
+
+🧩 Example:
+
+// Collection: users
+{
+  name: "Alice",
+  age: 22,
+  city: "Hyderabad"
+}
+
+4. How do you connect Node.js with MongoDB?
+
+Answer:
+You can connect using Mongoose or the MongoDB native driver.
+
+🧩 Example using Mongoose:
+
+const mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost:27017/mydb')
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.log(err));
+
+5. What is Mongoose and why is it used?
+
+Answer:
+Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js.
+It allows defining schemas and models for collections, making data validation easier.
+
+🧩 Example:
+
+const userSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  age: Number
+});
+const User = mongoose.model('User', userSchema);
+
+6. What are CRUD operations in MongoDB?
+
+Answer:
+CRUD stands for Create, Read, Update, Delete — the four basic database operations.
+
+🧩 Example:
+
+// Create
+db.users.insertOne({ name: "John", age: 25 });
+
+// Read
+db.users.find({ name: "John" });
+
+// Update
+db.users.updateOne({ name: "John" }, { $set: { age: 26 } });
+
+// Delete
+db.users.deleteOne({ name: "John" });
+
+7. What is an Index in MongoDB?
+
+Answer:
+Indexes improve the speed of search queries by allowing faster access to data.
+
+🧩 Example:
+
+db.users.createIndex({ name: 1 }); // ascending order
+
+
+Without indexes, MongoDB performs a full collection scan.
+
+8. What are Aggregations in MongoDB?
+
+Answer:
+Aggregation operations process data and return computed results — like SQL’s GROUP BY.
+
+🧩 Example:
+
+db.orders.aggregate([
+  { $group: { _id: "$customerId", total: { $sum: "$amount" } } }
+]);
+
+9. What are Embedded Documents and References?
+
+Answer:
+
+Embedded documents: Store related data inside a single document.
+
+References: Link documents using an ID stored in another document.
+
+🧩 Example (Embedded):
+
+{
+  "name": "John",
+  "address": { "city": "Delhi", "pincode": "110001" }
+}
+
+
+🧩 Example (Reference):
+
+{
+  "userId": ObjectId("abcd1234"),
+  "orderId": ObjectId("xyz7890")
+}
+
+10. How do you secure MongoDB?
+
+Answer:
+
+Use authentication and authorization (createUser, roles).
+
+Store credentials in environment variables.
+
+Enable TLS/SSL encryption.
+
+Avoid using the default port (27017).
+
+Regularly update MongoDB and backup data.

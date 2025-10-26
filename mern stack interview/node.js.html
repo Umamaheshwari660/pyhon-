@@ -1,0 +1,52 @@
+Top 15 Node.js Interview Questions
+
+1.What is Node.js and how does it work?
+→ Explain that Node.js is a runtime built on Chrome’s V8 engine that executes JavaScript on the server using an event-driven, non-blocking I/O model.
+
+2.What are the key features of Node.js?
+→ Non-blocking I/O, single-threaded event loop, fast execution with V8, NPM ecosystem, scalability.
+
+3.What is the event loop in Node.js?
+→ It handles asynchronous callbacks — allowing Node.js to perform non-blocking I/O operations even though it’s single-threaded.
+
+4.What is the difference between synchronous and asynchronous code in Node.js?
+→ Synchronous blocks execution; asynchronous uses callbacks, promises, or async/await to run tasks concurrently.
+
+5.What is the difference between Node.js and JavaScript?
+→ JavaScript is a programming language; Node.js is a runtime to execute JS outside the browser.
+
+6.What is npm and why is it used?
+→ Node Package Manager — used to install, manage, and share packages or dependencies.
+
+7.What is the role of callbacks and promises in Node.js?
+→ Both handle asynchronous operations — callbacks are traditional, promises (and async/await) provide cleaner handling.
+
+8.What are modules in Node.js and how do you export/import them?
+→ Use module.exports to export and require() to import. Modules help organize code.
+
+9.How do you create a simple HTTP server in Node.js?
+
+const http = require('http');
+const server = http.createServer((req, res) => {
+  res.end('Hello Node.js!');
+});
+server.listen(3000);
+
+
+10.What is Express.js and why is it popular?
+→ A lightweight web framework for Node.js — simplifies building APIs and web servers with routing, middleware, etc.
+
+11.What is middleware in Express.js?
+→ Functions that run during request–response cycle; used for logging, authentication, error handling, etc.
+
+12.How do you connect Node.js with MongoDB using Mongoose?
+→ Use mongoose.connect('mongodb://localhost/dbname') and define schemas/models to interact with collections.
+
+13.What is JWT and how is it used in authentication?
+→ JSON Web Token — used for securely transmitting information and verifying user identity (stateless authentication).
+
+14.How do you handle errors in Node.js?
+→ Use try...catch for synchronous, .catch() for promises, and middleware for Express errors.
+
+15.What is the difference between blocking and non-blocking I/O in Node.js?
+→ Blocking waits for tasks to finish; non-blocking allows other tasks to run while waiting for I/O operations.

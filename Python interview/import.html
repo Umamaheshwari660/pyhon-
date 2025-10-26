@@ -1,0 +1,241 @@
+Top 25 Basic Python Interview Questions and Answers
+1. What is Python?
+
+Answer:
+Python is a high-level, interpreted, object-oriented programming language known for its simplicity and readability. It supports multiple programming paradigms like procedural, functional, and object-oriented.
+
+2. What are the key features of Python?
+
+Answer:
+
+Easy to learn and read
+
+Interpreted and dynamically typed
+
+Portable and open-source
+
+Supports Object-Oriented Programming (OOP)
+
+Large standard library and community support
+
+3. What is the difference between Python 2 and Python 3?
+
+Answer:
+
+Feature	Python 2	Python 3
+Print	print "Hello"	print("Hello")
+Division	Integer division by default	True division
+Unicode	ASCII by default	Unicode by default
+Support	No longer supported	Actively supported
+4. How is Python interpreted?
+
+Answer:
+Python code is executed line by line by an interpreter (CPython). It does not require compilation before execution.
+
+5. What are Python’s data types?
+
+Answer:
+
+Numeric (int, float, complex)
+
+String (str)
+
+Sequence (list, tuple, range)
+
+Mapping (dict)
+
+Set (set, frozenset)
+
+Boolean (bool)
+
+NoneType (None)
+
+6. What is the difference between a list and a tuple?
+
+Answer:
+
+List	Tuple
+Mutable (can change)	Immutable (cannot change)
+Uses []	Uses ()
+Slower	Faster
+7. What is a dictionary in Python?
+
+Answer:
+A dictionary is an unordered collection of key-value pairs.
+
+student = {'name': 'John', 'age': 21}
+print(student['name'])  # Output: John
+
+8. What is a set in Python?
+
+Answer:
+A set is an unordered collection of unique items.
+
+nums = {1, 2, 3, 3, 2}
+print(nums)  # Output: {1, 2, 3}
+
+9. What are Python variables?
+
+Answer:
+Variables are names used to store data values.
+Example:
+
+x = 10
+name = "Uma"
+
+10. How do you take input from the user in Python?
+
+Answer:
+
+name = input("Enter your name: ")
+print("Hello", name)
+
+11. What is the difference between == and is operator?
+
+Answer:
+
+== → compares values
+
+is → compares memory locations (identity)
+
+a = [1,2,3]
+b = [1,2,3]
+print(a == b)  # True
+print(a is b)  # False
+
+12. What are conditional statements in Python?
+
+Answer:
+
+if x > 0:
+    print("Positive")
+elif x < 0:
+    print("Negative")
+else:
+    print("Zero")
+
+13. What are loops in Python?
+
+Answer:
+
+for loop – iterate over a sequence
+
+while loop – repeat while condition is true
+
+Example:
+
+for i in range(5):
+    print(i)
+
+14. What is a function in Python?
+
+Answer:
+A function is a block of code that performs a task.
+
+def add(a, b):
+    return a + b
+
+print(add(3, 5))
+
+15. What are lambda functions?
+
+Answer:
+Anonymous (one-line) functions using lambda.
+
+square = lambda x: x*x
+print(square(5))
+
+16. What is the difference between local and global variables?
+
+Answer:
+
+Local: Defined inside a function
+
+Global: Defined outside all functions
+
+17. What are modules and packages in Python?
+
+Answer:
+
+Module → A Python file containing code (example.py)
+
+Package → A collection of modules (folder with __init__.py)
+
+18. What is PEP 8?
+
+Answer:
+PEP 8 is the official Python style guide that provides coding conventions (naming, indentation, etc.) to write clean code.
+
+19. What are Python decorators?
+
+Answer:
+Decorators modify the behavior of a function without changing its code.
+
+def decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+@decorator
+def hello():
+    print("Hello!")
+
+hello()
+
+20. What is the difference between shallow copy and deep copy?
+
+Answer:
+
+Shallow copy → Copies only references
+
+Deep copy → Copies actual objects
+
+21. What is an exception in Python?
+
+Answer:
+An exception is an error that disrupts program execution.
+Example:
+
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+22. What are Python libraries?
+
+Answer:
+Pre-written modules used for specific tasks, e.g.:
+
+numpy – numerical computing
+
+pandas – data analysis
+
+matplotlib – data visualization
+
+requests – HTTP requests
+
+23. What is the difference between append() and extend() in a list?
+
+Answer:
+
+a = [1, 2]
+a.append([3, 4])   # [1, 2, [3, 4]]
+a.extend([5, 6])   # [1, 2, [3, 4], 5, 6]
+
+24. What is the use of with statement in Python?
+
+Answer:
+Used to handle resource management (like files):
+
+with open('data.txt', 'r') as f:
+    data = f.read()
+
+25. What is the difference between @staticmethod and @classmethod?
+
+Answer:
+
+@staticmethod → Does not use class or instance reference
+
+@classmethod → Uses class reference as first argument (cls)

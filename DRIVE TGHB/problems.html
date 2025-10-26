@@ -1,0 +1,129 @@
+hought for 5s
+
+Nice — here are the outputs and step-by-step explanations for each snippet so you can say them clearly in the interview.
+
+1) Reverse a String
+word = "hello"
+print(word[::-1])
+
+
+Output
+
+olleh
+
+
+Step-by-step explanation
+
+word = "hello" assigns the string "hello" to the variable word.
+
+word[::-1] uses Python slice notation start:stop:step.
+
+When step is -1, the slice iterates the string from end to start, producing the reversed characters.
+
+So "hello"[::-1] produces "olleh".
+
+print(...) prints the reversed string olleh.
+
+2) Palindrome Check
+num = 121
+if str(num) == str(num)[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+
+
+Output
+
+Palindrome
+
+
+Step-by-step explanation
+
+num = 121 stores the integer 121.
+
+str(num) converts the integer to the string "121".
+
+str(num)[::-1] reverses that string using slicing; "121"[::-1] gives "121".
+
+The if compares "121" == "121" which is True.
+
+Because the condition is true, print("Palindrome") runs and prints Palindrome.
+(If the reversed string had been different, the else branch would print Not Palindrome.)
+
+3) Factorial
+fact = 1
+n = 5
+for i in range(1, n+1):
+    fact *= i
+print(fact)
+
+
+Output
+
+120
+
+
+Step-by-step explanation
+
+fact = 1 initializes the factorial accumulator to 1.
+
+n = 5 sets the number we want the factorial of (5!).
+
+for i in range(1, n+1): loops i through 1, 2, 3, 4, 5 (since range(1,6) yields those values).
+
+Each loop iteration multiplies fact by i and stores the result back in fact:
+
+i = 1 → fact = 1 * 1 = 1
+
+i = 2 → fact = 1 * 2 = 2
+
+i = 3 → fact = 2 * 3 = 6
+
+i = 4 → fact = 6 * 4 = 24
+
+i = 5 → fact = 24 * 5 = 120
+
+After the loop, print(fact) prints 120.
+So 5! = 120.
+
+4) Fibonacci Series
+a, b = 0, 1
+for i in range(5):
+    print(a)
+    a, b = b, a + b
+
+
+Output
+
+0
+1
+1
+2
+3
+
+
+Step-by-step explanation
+
+a, b = 0, 1 initializes the first two Fibonacci numbers: a=0, b=1.
+
+for i in range(5): runs the loop 5 times (i = 0,1,2,3,4). Each iteration prints the current a and then updates (a, b) to the next pair.
+
+Iteration details:
+
+Iteration 1 (i=0): print(a) → prints 0. Then a, b = b, a + b → new a = 1, b = 0 + 1 = 1.
+
+Iteration 2 (i=1): prints 1. Update → new a = 1, b = 1 + 1 = 2.
+
+Iteration 3 (i=2): prints 1. Update → new a = 2, b = 1 + 2 = 3.
+
+Iteration 4 (i=3): prints 2. Update → new a = 3, b = 2 + 3 = 5.
+
+Iteration 5 (i=4): prints 3. Update → (would be a=5, b=8 but loop ends).
+
+The printed sequence is the first five Fibonacci numbers starting from 0: 0, 1, 1, 2, 3.
+
+If you want, I can also:
+
+show equivalent Java snippets for any of these, or
+
+make a one-page printable cheat sheet of these outputs + short lines to say in the interview.

@@ -1,0 +1,133 @@
+💡 Top 10 Express.js Interview Questions & Answers
+1. What is Express.js?
+
+Answer:
+Express.js is a web application framework for Node.js that simplifies building web servers and APIs.
+It provides powerful features like routing, middleware, and request/response handling.
+
+🧩 Example:
+
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Hello Express!');
+});
+
+app.listen(3000);
+
+2. What are the main features of Express.js?
+
+Answer:
+
+Easy routing system
+
+Middleware support
+
+HTTP request handling
+
+Template engine support (EJS, Pug, etc.)
+
+Supports REST API creation
+
+Error handling
+
+3. What is middleware in Express.js?
+
+Answer:
+Middleware functions are functions that execute during the request-response cycle.
+They can modify the req and res objects or end the request.
+
+🧩 Example:
+
+app.use((req, res, next) => {
+  console.log('Middleware executed');
+  next(); // move to the next function
+});
+
+4. What is the use of app.use()?
+
+Answer:
+app.use() mounts middleware functions to handle requests for all routes or specific paths.
+
+🧩 Example:
+
+app.use(express.json()); // parse JSON body
+app.use('/api', apiRoutes); // use router for /api routes
+
+5. What are different types of middleware in Express.js?
+
+Answer:
+
+Application-level middleware – bound to app using app.use().
+
+Router-level middleware – bound to express.Router().
+
+Error-handling middleware – has 4 arguments (err, req, res, next).
+
+Built-in middleware – like express.json(), express.static().
+
+Third-party middleware – like cors, morgan, body-parser.
+
+6. What is routing in Express.js?
+
+Answer:
+Routing defines how your application responds to client requests at specific URLs and HTTP methods.
+
+🧩 Example:
+
+app.get('/users', (req, res) => {
+  res.send('GET request for users');
+});
+
+app.post('/users', (req, res) => {
+  res.send('POST request to add user');
+});
+
+7. What is the difference between GET and POST methods?
+
+Answer:
+
+Method	Purpose	Data Sent
+GET	Retrieve data	In URL
+POST	Send data to server	In request body
+
+🧩 Example:
+
+GET /users → Fetch users
+
+POST /users → Create new user
+
+8. How do you handle 404 errors in Express.js?
+
+Answer:
+When no route matches, Express moves to a 404 middleware.
+
+🧩 Example:
+
+app.use((req, res) => {
+  res.status(404).send('Page not found');
+});
+
+9. How do you handle errors in Express.js?
+
+Answer:
+Use error-handling middleware with 4 parameters.
+
+🧩 Example:
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something broke!');
+});
+
+10. How do you send JSON responses in Express.js?
+
+Answer:
+Use the res.json() method to send a JSON object.
+
+🧩 Example:
+
+app.get('/data', (req, res) => {
+  res.json({ name: 'John', age: 25 });
+});
